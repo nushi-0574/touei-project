@@ -17,10 +17,8 @@ export default function ToeikenAuthPage() {
   const [consentError, setConsentError] = useState('');
 
   const handleGoogleAuth = async () => {
-    if (!acceptedPolicies) {
-      setConsentError('Googleで続行する前に、利用規約とプライバシーポリシーへの同意が必要です。');
-      return;
-    }
+    setAcceptedPolicies(true);
+    setConsentError('');
     setLoadingProvider(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({

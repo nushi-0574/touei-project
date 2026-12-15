@@ -45,10 +45,8 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = async () => {
-    if (!acceptedPolicies) {
-      setConsentError('Googleで続行する前に、利用規約とプライバシーポリシーへの同意が必要です。');
-      return;
-    }
+    setAcceptedPolicies(true);
+    setConsentError('');
     setOauthLoading(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Header from './components/Header';
-import { ShoppingBag, Shield, FileText, ChevronRight, ExternalLink } from 'lucide-react';
+import { ShoppingBag, FileText, ChevronRight, ExternalLink } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -77,11 +77,11 @@ export default function Home() {
 
               <div className="space-y-2 text-xs">
                 <Link
-                  href="/admin/store"
+                  href="/store"
                   className="block bg-white border border-slate-300 p-3.5 hover:border-slate-500 transition-colors"
                 >
-                  <h3 className="font-bold text-slate-900 text-xs">デジタル商品・取引管理パネル</h3>
-                  <p className="text-[11px] text-slate-600 mt-0.5">事業者のための商品登録、ファイル管理、注文取引履歴</p>
+                  <h3 className="font-bold text-slate-900 text-xs">デジタル商品ストア</h3>
+                  <p className="text-[11px] text-slate-600 mt-0.5">電子コンテンツ・ソフトウェアライセンス・音声サンプルの購入</p>
                 </Link>
 
                 <Link
@@ -96,7 +96,7 @@ export default function Home() {
 
           </div>
 
-          {/* 右側サイドバー (3割) */}
+          {/* 右側サイドバー (3割) - 非ログイン時は警察・管理者リンクを完全に削除 */}
           <aside className="space-y-4">
 
             <div className="bg-slate-50 border border-slate-300 p-4 space-y-2 text-xs">
@@ -112,16 +112,6 @@ export default function Home() {
                 <li>
                   <Link href="/toeiken/portal" className="text-[#0046ff] hover:underline font-bold block py-0.5">
                     東栄県ポータル (住民) →
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/police" className="text-[#0046ff] hover:underline font-bold block py-0.5">
-                    警察職員ポータル →
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/admin" className="text-[#0046ff] hover:underline font-bold block py-0.5">
-                    管理者パネル →
                   </Link>
                 </li>
               </ul>
